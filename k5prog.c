@@ -199,6 +199,7 @@ int openport(char *port,speed_t speed)
 	my_termios.c_cflag =  CS8 |CREAD | CLOCAL | HUPCL;
 	cfmakeraw(&my_termios);
 	cfsetospeed(&my_termios, speed);
+	cfsetispeed(&my_termios, speed); /* macOS/BSD keep input and output speed separate */
 	if (	tcsetattr(fd, TCSANOW, &my_termios))
 	{
 		printf("tcsetattr error %d %s\n", errno, strerror(errno));
@@ -225,7 +226,7 @@ int read_timeout(int fd, unsigned char *buf, int maxlen, int timeout)
 	while(1) {
 		FD_SET(fd,&rfd);
 		tv.tv_sec=timeout/1000;
-		tv.tv_usec=(timeout%1000)/1000;
+		tv.tv_usec=(timeout%1000)*1000;
 
 		ret=select(fd+1,&rfd,0,0,&tv);
 

@@ -1,3 +1,20 @@
+NOTE ABOUT THIS FORK
+--------------------
+This fork exists only to fix serial communication on macOS and the BSDs.
+On those systems the serial input and output speeds are separate, and the
+original code only set the output speed, so the radio's replies were read at
+the wrong baud rate and nothing could be read. The fork also fixes the
+microsecond part of the timeout in read_timeout().
+
+There are no other changes, no new features and no other behaviour changes.
+Everything else is the work of Jacek Lipkowski SQ5BPF:
+https://github.com/sq5bpf/k5prog
+Licence: GPL-3.0, see the file LICENSE.
+
+On macOS use the /dev/cu.* device, not /dev/tty.*, for example:
+./k5prog -r -v -p /dev/cu.usbserial-110
+
+
 k5prog - Quansheng UV-K5 EEPROM and flash programmer  v0.9
 (c) 2023 Jacek Lipkowski <sq5bpf@lipkowski.org>
 
